@@ -16,4 +16,4 @@ Open `index.html` in a browser. Nothing to install.
 
 ## Notes
 
-The pages are in German. Layout uses flexbox and media queries; fonts come from Google Fonts. The search field and the login form are markup only and have no logic behind them.
+The pages are in German. Layout uses flexbox and media queries; fonts come from Google Fonts. The search field and the login form are markup only and have no logic behind them. The course images are not part of this repository, so the cards show their alt text.
