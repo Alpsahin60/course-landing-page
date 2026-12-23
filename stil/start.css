@@ -1,0 +1,114 @@
+/* Bühne ------------------------------------------------------------------
+   Grundfassung ist ein Standbild mit Text, darunter die vier Schritte.
+   Erst .szene am <html> macht daraus die lange Bühne mit Scrollweg. */
+.buehne { position: relative; background: var(--wand); }
+.buehne-rahmen { position: relative; }
+.buehne-bild { position: relative; height: calc(100svh - var(--kopfhoehe)); min-height: 34rem; max-height: 62rem; }
+.buehne-bild img { width: 100%; height: 100%; object-fit: cover; object-position: 67% 50%; }
+.buehne-leinwand { display: none; }
+
+.auftakt { position: absolute; top: clamp(2.25rem, 9svh, 6.5rem); left: var(--rand); width: min(33rem, 44vw); }
+.auftakt h1 { font-size: clamp(1.8rem, 1.1rem + 4.5vw, 4rem); }
+.auftakt > p { margin-top: 1.1rem; font-size: 1.15rem; max-width: 29rem; }
+.suche { margin-top: 1.75rem; max-width: 31rem; }
+.suche label { display: block; margin-bottom: 0.4rem; }
+.suche div { display: flex; gap: 0.5rem; }
+.suche input { flex: 1; min-width: 0; }
+
+.schritte { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(3rem, 7vw, 6rem) var(--rand); background: var(--wand-hell); }
+.schritte li + li { margin-top: 2rem; }
+.schritte h2 { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); }
+.schritte p { margin-top: 0.5rem; max-width: 34rem; }
+.schritte-bild { width: 100%; border-radius: 4px; }
+
+@media (max-aspect-ratio: 19/20) {
+  .buehne-bild { min-height: 40rem; }
+  .buehne-bild img { object-position: 50% 50%; }
+  .auftakt { top: clamp(1.25rem, 3.5svh, 3rem); right: var(--rand); width: auto; max-width: 36rem; }
+  .auftakt > p { margin-top: 0.8rem; font-size: 1.05rem; }
+  .suche { margin-top: 1.1rem; }
+}
+@media (max-width: 52rem) {
+  .schritte { grid-template-columns: 1fr; }
+}
+@media (max-width: 30rem) {
+  .bereich li { display: grid; }
+  .suche .knopf { padding-inline: 0.9rem; }
+}
+
+/* Fassung mit Szene */
+.szene .buehne { height: 480svh; }
+.szene .buehne-rahmen { position: sticky; top: var(--kopfhoehe); height: calc(100svh - var(--kopfhoehe)); min-height: 0; overflow: hidden; }
+.szene .buehne-bild { height: 100%; min-height: 0; max-height: none; }
+.szene .buehne-leinwand { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 900ms; }
+.szene .bereit .buehne-leinwand { opacity: 1; }
+.szene .auftakt { transition: opacity 260ms; }
+.szene .buehne:not([data-schritt="0"]) .auftakt { opacity: 0; pointer-events: none; }
+.szene .buehne[data-schritt="0"] .auftakt:focus-within { opacity: 1; }
+
+.szene .schritte { position: absolute; inset: auto auto clamp(1.5rem, 7svh, 5rem) var(--rand); display: block; padding: 0; background: none; width: min(25rem, 36vw); }
+.szene .schritte-bild { display: none; }
+.szene .schritte ol { display: grid; align-items: end; }
+.szene .schritte li {
+  grid-area: 1 / 1; margin: 0; padding: 1.4rem 1.5rem 1.5rem;
+  background: var(--papier); border-radius: 4px; border-top: 6px solid var(--stoff);
+  opacity: 0; pointer-events: none; transition: opacity 260ms;
+}
+.szene .schritte li:nth-child(1), .szene .schritte li:nth-child(4) { --stoff: var(--holz); }
+.szene .schritte li:nth-child(2) { --stoff: var(--alu); }
+.szene .schritte li:nth-child(3) { --stoff: var(--lack); }
+.szene .schritte li.aktiv, .szene .schritte li:focus-within { opacity: 1; pointer-events: auto; }
+@media (max-aspect-ratio: 19/20) {
+  .szene .schritte { right: var(--rand); bottom: 1rem; width: auto; max-width: 32rem; }
+  .szene .schritte li { padding: 1rem 1.1rem 1.1rem; font-size: 1rem; }
+}
+
+/* Flache Fenster: der Text muss auf der hellen Wand bleiben, über der Tischkante. */
+@media (max-height: 47rem) and (min-aspect-ratio: 19/20) {
+  .auftakt { top: 1.4rem; width: min(38rem, 48vw); }
+  .auftakt h1 { font-size: clamp(1.8rem, 1rem + 2.6vw, 3.1rem); }
+  .auftakt > p { margin-top: 0.7rem; font-size: 1.05rem; max-width: none; }
+  .suche { margin-top: 0.9rem; }
+  .szene .schritte { bottom: 1.25rem; }
+}
+@media (max-height: 30rem) and (min-aspect-ratio: 19/20) {
+  .auftakt { top: 0.9rem; width: min(34rem, 60vw); }
+  .auftakt h1 { font-size: 1.6rem; }
+  .szene .auftakt > p { display: none; }
+  .szene .schritte { width: min(25rem, 46vw); }
+  .szene .schritte li { padding: 0.75rem 1rem 0.9rem; font-size: 0.95rem; line-height: 1.4; }
+}
+
+/* Programm --------------------------------------------------------------- */
+.bereiche { padding: clamp(4rem, 9vw, 8rem) var(--rand) 0; }
+.bereich {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 clamp(1.5rem, 5vw, 5rem);
+  grid-template-rows: auto 1fr;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.bereich > img { grid-row: 1 / 3; width: 100%; height: 100%; min-height: 15rem; object-fit: cover; border-radius: 4px; }
+.bereich h3 { font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
+.bereich-kopf p { margin-top: 0.35rem; color: var(--tinte-leise); max-width: 34rem; }
+.bereich ul { margin-top: 1.25rem; align-self: end; }
+.bereich li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--linie); }
+.bereich li a { color: var(--tinte); font-size: 1.15rem; font-weight: 560; text-decoration-color: var(--stoff); text-decoration-thickness: 0.12em; }
+.bereich li a:hover { color: var(--lack); }
+.bereich time { color: var(--tinte-leise); white-space: nowrap; }
+.bereiche-weiter { margin-top: clamp(2.5rem, 5vw, 4rem); }
+@media (max-width: 48rem) {
+  .bereich { grid-template-columns: 1fr; }
+  .bereich > img { grid-row: auto; min-height: 0; height: auto; aspect-ratio: 16/7; margin-bottom: 1.25rem; }
+}
+
+/* Fragen ----------------------------------------------------------------- */
+.fragen { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.5rem clamp(1.5rem, 5vw, 5rem); padding: clamp(4rem, 9vw, 8rem) var(--rand) 0; }
+.fragen details { border-top: 1px solid var(--linie); }
+.fragen details:last-child { border-bottom: 1px solid var(--linie); }
+.fragen summary { padding: 1rem 2.5rem 1rem 0; font-size: 1.15rem; font-weight: 580; cursor: pointer; list-style: none; position: relative; }
+.fragen summary::-webkit-details-marker { display: none; }
+.fragen summary::before, .fragen summary::after { content: ""; position: absolute; right: 0.4rem; top: 50%; width: 1rem; height: 2px; background: currentColor; }
+.fragen summary::after { rotate: 90deg; }
+.fragen details[open] summary::after { display: none; }
+.fragen summary:hover { color: var(--lack); }
+.fragen details p { padding: 0 2.5rem 1.25rem 0; max-width: var(--lese); }
+@media (max-width: 48rem) { .fragen { grid-template-columns: 1fr; } }

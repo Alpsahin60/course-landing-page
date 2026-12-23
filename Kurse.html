@@ -1,115 +1,243 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-seite="kurse">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kurskatalog</title>
-    <link rel="stylesheet" href="Kurse.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Abel&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Alle Kurse | Zapfen &amp; Zeile</title>
+  <meta name="description" content="Alle Kurse im Frühjahr 2027 mit Terminen, Dauer und Preis. Durchsuchbar nach Thema, Bereich und Tageszeit.">
+  <meta name="theme-color" content="#f1f3ee">
+  <link rel="icon" href="bild/zeichen.svg" type="image/svg+xml">
+  <link rel="preload" href="schrift/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schrift/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="skript/frueh.js"></script>
+  <link rel="stylesheet" href="stil/basis.css">
+  <link rel="stylesheet" href="stil/kurse.css">
+  <script type="module" src="skript/seite-kurse.js"></script>
 </head>
 <body>
-    <header> 
-        <span style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: white; font-weight: bold;">Kurskatalog</span>
-        <div>
-            <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Icon --><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg>
-        </div>
-        <nav>
-            <a href="#">Home</a>
-            <a href="#">Team</a>
-            <a href="#">Über Uns</a>
-            <a href="#">Kontakt</a>
-              <!-- Moderne Suchbox -->
-    <div class="search-container">
-        <input type="text" class="search-box" placeholder="Was suchst du?" id="search-input">
-        <button type="submit" class="search-btn" onclick="searchFunction()">🔍</button>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="kopf">
+    <a class="marke" href="index.html">
+      <img src="bild/zeichen.svg" width="34" height="34" alt="">
+      <span>Zapfen &amp; Zeile</span>
+    </a>
+    <nav aria-label="Hauptmenü">
+      <a href="Kurse.html" aria-current="page">Kurse</a>
+      <a href="Anmelden.html">Anmelden</a>
+    </nav>
+  </header>
+
+  <main id="inhalt" class="katalog">
+    <h1>Alle Kurse</h1>
+
+    <form id="filter" class="filter nur-mit-js" action="Kurse.html" method="get" role="search">
+      <div class="filter-suche">
+        <label for="suche">Suche</label>
+        <input type="search" id="suche" name="suche" maxlength="80" autocomplete="off" placeholder="Thema oder Beruf">
+      </div>
+      <fieldset>
+        <legend>Bereich</legend>
+        <label data-bereich="handwerk"><input type="checkbox" name="bereich" value="handwerk"> Handwerk</label>
+        <label data-bereich="it"><input type="checkbox" name="bereich" value="it"> IT</label>
+        <label data-bereich="gestaltung"><input type="checkbox" name="bereich" value="gestaltung"> Gestaltung</label>
+      </fieldset>
+      <fieldset>
+        <legend>Zeit</legend>
+        <label><input type="checkbox" name="zeit" value="tag"> Tagsüber</label>
+        <label><input type="checkbox" name="zeit" value="abend"> Abends</label>
+        <label><input type="checkbox" name="zeit" value="wochenende"> Am Wochenende</label>
+      </fieldset>
+      <div class="filter-sortierung">
+        <label for="sortierung">Sortieren nach</label>
+        <select id="sortierung" name="sortierung">
+          <option value="start">Startdatum</option>
+          <option value="preis">Preis, niedrigster zuerst</option>
+          <option value="titel">Titel</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="listenkopf">
+      <p id="anzahl" role="status">Alle 12 Kurse</p>
+      <p class="monate" aria-hidden="true"><span>Feb</span><span>März</span><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span></p>
     </div>
-        </nav>
-    </header>
 
-
-
-    <main>
-    <section>
-        <div class="main">
-            <h1>Willkommen im Kurskatalog
-               der modernen Bildungseinrichtung für Leute mit Grips!</h1>
-               <p>Hier können Sie ihre Träume verwirklichen und neueste Skills erlernen!!</p>
+    <ul id="kursliste" class="kursliste">
+      <li data-kurs="holzverbindungen" data-bereich="handwerk">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=holzverbindungen">Holzverbindungen von Hand</a></h2>
+          <p>Anreissen, sägen, stemmen: vom stumpfen Stoss bis zur Schwalbenschwanzzinke.</p>
         </div>
-    </section>
-
-
-    <section class="kursangebote">
-        <h2>⬇️ Unser Kursangebot ⬇️</h2>
-        </section>
-
-    
-    <div class="container">
-        <div class="box">
-        <img src="../../Images/Coding.jpg" alt="Coding" class="img">
-            <div><h2>Softwareentwicklerin</h2>
-                <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Blanditiis veniam inventore ea! Veritatis molestiae, magnam, qui maiores sunt architecto nam eum deserunt fugit hic odio minus dolorem voluptatibus. Accusamus, voluptate!</p>
-                <a href="Kursdetails.html" class="btn">Kursdetails</a> 
-            </div>
-        </div>  
-        
-        <div class="box">
-        <img src="../../Images/Netzwerk.jpg" alt="Netzwerk" class="img">
-        <div><h2>Netzwerkadministratorin</h2>
-            <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Blanditiis veniam inventore ea! Veritatis molestiae, magnam, qui maiores sunt architecto nam eum deserunt fugit hic odio minus dolorem voluptatibus. Accusamus, voluptate!</p>
-            <a href="Kursdetails.html" class="btn">Kursdetails</a> 
-            </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">Handwerk</p>
+          <p><time datetime="2027-02-02">Ab 2. Februar 2027</time>, 8 Wochen</p>
+          <p>Dienstags, 18:00–21:00</p>
         </div>
-
-        <div class="box">
-        <img src="../../Images/Server.jpg" alt="Server" class="img">  
-        <div><h2>Serveradministratorin</h2>
-            <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Blanditiis veniam inventore ea! Veritatis molestiae, magnam, qui maiores sunt architecto nam eum deserunt fugit hic odio minus dolorem voluptatibus. Accusamus, voluptate!</p>
-            <a href="Kursdetails.html" class="btn">Kursdetails</a> 
-            </div>
+        <p class="zeile-preis">CHF 480</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="1" y="5" width="50" height="10"/></svg>
+      </li>
+      <li data-kurs="typografie" data-bereich="gestaltung">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=typografie">Typografie und Satz</a></h2>
+          <p>Schrift auswählen, Zeilen ordnen und ein Heft setzen, das man gern liest.</p>
         </div>
-
-        <div class="box">
-        <img src="../../Images/Projekt.jpg" alt="Projekt" class="img">  
-        <div><h2>Projektmanagerin</h2>
-            <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Blanditiis veniam inventore ea! Veritatis molestiae, magnam, qui maiores sunt architecto nam eum deserunt fugit hic odio minus dolorem voluptatibus. Accusamus, voluptate!</p>
-            <a href="Kursdetails.html" class="btn">Kursdetails</a> 
-            </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">Gestaltung</p>
+          <p><time datetime="2027-02-11">Ab 11. Februar 2027</time>, 8 Wochen</p>
+          <p>Donnerstags, 18:30–21:30</p>
         </div>
-
-        <div class="box">
-        <img src="../../Images/BPM.png" alt="Prozess" class="img">
-        <div><h2>Prozessmanagerin</h2>
-            <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Blanditiis veniam inventore ea! Veritatis molestiae, magnam, qui maiores sunt architecto nam eum deserunt fugit hic odio minus dolorem voluptatibus. Accusamus, voluptate!</p>
-            <a href="Kursdetails.html" class="btn">Kursdetails</a> 
-            </div>  
+        <p class="zeile-preis">CHF 520</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="10" y="5" width="50" height="10"/></svg>
+      </li>
+      <li data-kurs="netzwerktechnik" data-bereich="it">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=netzwerktechnik">Netzwerke planen und betreiben</a></h2>
+          <p>Adressen, Switches, VLANs und die Fehlersuche, wenn nichts mehr geht.</p>
         </div>
-
-        <div class="box">
-        <img src="../../Images/Marketing.jpg" alt="Marketing" class="img"> 
-        <div><h2>Marketingmanagerin</h2>
-            <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Blanditiis veniam inventore ea! Veritatis molestiae, magnam, qui maiores sunt architecto nam eum deserunt fugit hic odio minus dolorem voluptatibus. Accusamus, voluptate!</p>
-            <a href="Kursdetails.html" class="btn">Kursdetails</a> 
-            </div> 
+        <div class="zeile-daten">
+          <p class="zeile-bereich">IT</p>
+          <p><time datetime="2027-02-15">Ab 15. Februar 2027</time>, 10 Wochen</p>
+          <p>Montags und mittwochs, 18:00–21:00</p>
         </div>
+        <p class="zeile-preis">CHF 1’380</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="14" y="5" width="66" height="10"/></svg>
+      </li>
+      <li data-kurs="projektleitung" data-bereich="handwerk">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=projektleitung">Projektleitung in Werkstatt und Montage</a></h2>
+          <p>Aufträge planen, Termine halten und reden, bevor etwas schiefläuft.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">Handwerk</p>
+          <p><time datetime="2027-02-24">Ab 24. Februar 2027</time>, 6 Wochen</p>
+          <p>Mittwochs, 18:00–21:00</p>
+        </div>
+        <p class="zeile-preis">CHF 540</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="23" y="5" width="36" height="10"/></svg>
+      </li>
+      <li data-kurs="cnc-fraesen" data-bereich="handwerk">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=cnc-fraesen">CNC-Fräsen: vom Modell zum Teil</a></h2>
+          <p>CAM-Programm schreiben, Rohteil spannen, erstes Teil fahren und nachmessen.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">Handwerk</p>
+          <p><time datetime="2027-03-06">Ab 6. März 2027</time>, 10 Wochen</p>
+          <p>Samstags, 09:00–15:00</p>
+        </div>
+        <p class="zeile-preis">CHF 1’290</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="33" y="5" width="64" height="10"/></svg>
+      </li>
+      <li data-kurs="produktfotografie" data-bereich="gestaltung">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=produktfotografie">Produkte fotografieren</a></h2>
+          <p>Mit einem Fenster, einem Karton und Geduld zu Bildern, die Material zeigen.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">Gestaltung</p>
+          <p><time datetime="2027-03-13">Ab 13. März 2027</time>, 4 Wochen</p>
+          <p>Samstags, 10:00–16:00</p>
+        </div>
+        <p class="zeile-preis">CHF 440</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="40" y="5" width="22" height="10"/></svg>
+      </li>
+      <li data-kurs="web-entwicklung" data-bereich="it">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=web-entwicklung">Web-Entwicklung: Grundlagen bis Fullstack</a></h2>
+          <p>Fünf Monate von der ersten HTML-Seite bis zur eigenen Anwendung mit Datenbank.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">IT</p>
+          <p><time datetime="2027-04-05">Ab 5. April 2027</time>, 20 Wochen</p>
+          <p>Montags bis freitags, 08:30–12:30</p>
+        </div>
+        <p class="zeile-preis">CHF 8’250</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="63" y="5" width="138" height="10"/></svg>
+      </li>
+      <li data-kurs="wig-schweissen" data-bereich="handwerk">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=wig-schweissen">WIG-Schweissen für den Einstieg</a></h2>
+          <p>Saubere Nähte an dünnem Stahl und Edelstahl, zuerst flach, dann in der Ecke.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">Handwerk</p>
+          <p><time datetime="2027-04-08">Ab 8. April 2027</time>, 6 Wochen</p>
+          <p>Donnerstags, 17:30–21:00</p>
+        </div>
+        <p class="zeile-preis">CHF 690</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="66" y="5" width="36" height="10"/></svg>
+      </li>
+      <li data-kurs="linux-server" data-bereich="it">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=linux-server">Linux-Server sicher betreiben</a></h2>
+          <p>Einrichten, absichern, sichern und den Ernstfall einmal wirklich proben.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">IT</p>
+          <p><time datetime="2027-04-13">Ab 13. April 2027</time>, 8 Wochen</p>
+          <p>Dienstags und donnerstags, 18:00–21:00</p>
+        </div>
+        <p class="zeile-preis">CHF 1’180</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="71" y="5" width="52" height="10"/></svg>
+      </li>
+      <li data-kurs="prototypenbau" data-bereich="gestaltung">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=prototypenbau">Vom Entwurf zum Prototyp</a></h2>
+          <p>Skizze, Kartonmodell, CAD, 3D-Druck: vier Stufen, auf jeder wird verworfen.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">Gestaltung</p>
+          <p><time datetime="2027-04-19">Ab 19. April 2027</time>, 8 Wochen</p>
+          <p>Montags, 18:00–21:00</p>
+        </div>
+        <p class="zeile-preis">CHF 590</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="77" y="5" width="50" height="10"/></svg>
+      </li>
+      <li data-kurs="prozesse" data-bereich="it">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=prozesse">Abläufe zeichnen und verbessern</a></h2>
+          <p>Arbeitsabläufe mit BPMN aufzeichnen, Engpässe finden, sinnvoll automatisieren.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">IT</p>
+          <p><time datetime="2027-05-07">Ab 7. Mai 2027</time>, 5 Wochen</p>
+          <p>Freitags, 13:00–17:00</p>
+        </div>
+        <p class="zeile-preis">CHF 620</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="95" y="5" width="29" height="10"/></svg>
+      </li>
+      <li data-kurs="marketing" data-bereich="gestaltung">
+        <div class="zeile-titel">
+          <h2><a href="Kursdetails.html?kurs=marketing">Marketing für kleine Betriebe</a></h2>
+          <p>Ein klares Angebot, eine brauchbare Website und wenige Kanäle, die man durchhält.</p>
+        </div>
+        <div class="zeile-daten">
+          <p class="zeile-bereich">Gestaltung</p>
+          <p><time datetime="2027-05-15">Ab 15. Mai 2027</time>, 4 Wochen</p>
+          <p>Samstags, 09:00–13:00</p>
+        </div>
+        <p class="zeile-preis">CHF 390</p>
+        <svg class="laufzeit" viewBox="0 0 212 20" preserveAspectRatio="none" aria-hidden="true"><path class="monat" d="M28 0V20"/><path class="monat" d="M59 0V20"/><path class="monat" d="M89 0V20"/><path class="monat" d="M120 0V20"/><path class="monat" d="M150 0V20"/><path class="monat" d="M181 0V20"/><rect x="103" y="5" width="22" height="10"/></svg>
+      </li>
+    </ul>
+
+    <div id="leer" class="leer" hidden>
+      <h2>Dazu haben wir nichts im Programm</h2>
+      <p>Versuchen Sie einen allgemeineren Begriff oder nehmen Sie einen Filter weg.</p>
+      <button type="button" class="knopf" id="zuruecksetzen">Suche und Filter zurücksetzen</button>
     </div>
-    </main>
+  </main>
 
-
-    <aside>
-    </aside>
-
-
-    <footer>
-        <div class="footer">
-            <a href="#">Kontakt</a>
-            <a href="#">Impressum</a>
-            <a href="#">Datenschutz</a>
-            <a href="#">AGBs</a> 
-        </div>
-    </footer>
-
+  <footer class="fuss">
+    <p class="fuss-marke">Zapfen &amp; Zeile</p>
+    <p>Ein Demoprojekt. Der Anbieter ist erfunden, ebenso Kurse, Termine und Preise. Es kann nichts gebucht werden, und die Seite speichert keine Daten.</p>
+    <nav aria-label="Fusszeile">
+      <a href="index.html">Start</a>
+      <a href="Kurse.html">Kurse</a>
+      <a href="Anmelden.html">Anmelden</a>
+    </nav>
+  </footer>
 </body>
 </html>

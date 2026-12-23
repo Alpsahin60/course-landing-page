@@ -1,0 +1,24 @@
+# Abhängigkeiten und Ausgaben
+node_modules/
+dist/
+coverage/
+*.log
+
+# Zugangsdaten gehören nie ins Repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+credentials*.json
+
+# Editor und Betriebssystem
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,123 +1,51 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-seite="details">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web-Entwickler Kurs</title>
-    <link rel="stylesheet" href="Kursdetails.css">
-
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Abel&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kursdetails | Zapfen &amp; Zeile</title>
+  <meta name="description" content="Inhalt, Wochenplan, Termine und Preis eines Kurses.">
+  <meta name="theme-color" content="#f1f3ee">
+  <link rel="icon" href="bild/zeichen.svg" type="image/svg+xml">
+  <link rel="preload" href="schrift/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schrift/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="skript/frueh.js"></script>
+  <link rel="stylesheet" href="stil/basis.css">
+  <link rel="stylesheet" href="stil/details.css">
+  <script type="module" src="skript/seite-details.js"></script>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="kopf">
+    <a class="marke" href="index.html">
+      <img src="bild/zeichen.svg" width="34" height="34" alt="">
+      <span>Zapfen &amp; Zeile</span>
+    </a>
+    <nav aria-label="Hauptmenü">
+      <a href="Kurse.html">Kurse</a>
+      <a href="Anmelden.html">Anmelden</a>
+    </nav>
+  </header>
 
-    <header>
-        <h1>Web-Entwickler Kurs</h1>
-        <p class="course-summary">Werde ein professioneller Web-Entwickler in nur 5 Monaten!</p>
-    </header>
+  <main id="inhalt" class="detail">
+    <div id="kurs" class="kurs">
+      <noscript>
+        <h1>Kursdetails</h1>
+        <p>Diese Seite holt Plan und Termine aus einer Datendatei und braucht dafür JavaScript. Titel, Termine und Preise aller Kurse stehen auch ohne JavaScript im <a href="Kurse.html">Katalog</a>.</p>
+      </noscript>
+    </div>
+  </main>
 
-    <section class="course-info">
-        <h2>Details zum Kurs</h2>
-        <p><strong>Kursname:</strong> Web-Entwickler: Grundlagen bis Fortgeschrittene Techniken</p>
-        <p><strong>Beschreibung:</strong> In diesem intensiven Kurs lernen Sie alle wichtigen Aspekte der Web-Entwicklung. Von HTML und CSS über JavaScript bis hin zu modernen Frameworks wie React – am Ende dieses Kurses sind Sie bereit, eigene Webseiten und Web-Apps zu entwickeln.</p>
-        <p><strong>Startdatum:</strong> 1. April 2025</p>
-        <p><strong>Preis:</strong> 8. 250 €</p>
-        <p><strong>Kursdauer:</strong> 5 Monate (April bis August 2025)</p>
-    </section>
-
-    <section class="course-schedule">
-        <h2>Woche für Woche - Etappenziele</h2>
-        
-        <div class="week">
-            <h3>Woche 1: Einführung in Web-Technologien</h3>
-            <ul>
-                <li>Grundlagen von HTML</li>
-                <li>Erstellung der ersten HTML-Seite</li>
-                <li>Einführung in CSS für Layout und Design</li>
-            </ul>
-        </div>
-
-        <div class="week">
-            <h3>Woche 2: Fortgeschrittene HTML- und CSS-Techniken</h3>
-            <ul>
-                <li>Formulare und Eingabefelder</li>
-                <li>Responsive Webdesign mit Media Queries</li>
-                <li>Vertiefung der CSS-Stile und Layouts</li>
-            </ul>
-        </div>
-
-        <div class="week">
-            <h3>Woche 3: Einführung in JavaScript</h3>
-            <ul>
-                <li>Grundlagen der Programmierung mit JavaScript</li>
-                <li>Variablen, Funktionen und Bedingungen</li>
-                <li>DOM-Manipulation (Ändern von Webseiteninhalten)</li>
-            </ul>
-        </div>
-
-        <div class="week">
-            <h3>Woche 4: Fortgeschrittenes JavaScript</h3>
-            <ul>
-                <li>Arbeiten mit Arrays und Objekten</li>
-                <li>Einführung in asynchrone Programmierung (Callbacks und Promises)</li>
-                <li>Erstellen interaktiver Webseiten mit JavaScript</li>
-            </ul>
-        </div>
-
-        <div class="week">
-            <h3>Woche 5: Einführung in moderne Web-Frameworks (z. B. React)</h3>
-            <ul>
-                <li>Erstellung einer einfachen React-Anwendung</li>
-                <li>Verwendung von Komponenten und Props</li>
-                <li>Erste Schritte mit Hooks und Zustandverwaltung</li>
-            </ul>
-        </div>
-
-        <div class="week">
-            <h3>Woche 6-10: Vertiefung von React und Backend-Technologien</h3>
-            <ul>
-                <li>Erstellen von komplexeren React-Anwendungen</li>
-                <li>Einführung in Node.js und Express</li>
-                <li>Verwendung von APIs und Datenbanken</li>
-                <li>Erstellen einer vollständigen Fullstack-Anwendung</li>
-            </ul>
-        </div>
-
-        <div class="week">
-            <h3>Woche 11-14: Weitere Web-Technologien und Tools</h3>
-            <ul>
-                <li>Versionierung mit Git und GitHub</li>
-                <li>Einführung in moderne Build-Tools (Webpack, Babel)</li>
-                <li>Erstellen von responsiven und performanten Webseiten</li>
-            </ul>
-        </div>
-
-        <div class="week">
-            <h3>Woche 15-20: Abschlussprojekt und Vorbereitung auf den Berufseinstieg</h3>
-            <ul>
-                <li>Arbeiten an einem eigenen Abschlussprojekt</li>
-                <li>Vorbereitung auf Vorstellungsgespräche und Portfolio-Erstellung</li>
-                <li>Präsentation des Abschlussprojekts</li>
-            </ul>
-        </div>
-    </section>
-
-    <section class="enrollment">
-        <h2>Jetzt anmelden</h2>
-        <p>Starten Sie Ihre Reise als Web-Entwickler und melden Sie sich noch heute an!</p>
-        <a href="Anmelden.html" class="enroll-btn">Jetzt anmelden</a> 
-    </section>
-
-    <footer>
-        <div class="footer">
-            <a href="#">Kontakt</a>
-            <a href="#">Impressum</a>
-            <a href="#">Datenschutz</a>
-            <a href="#">AGBs</a> 
-        </div>
-    </footer>
-
+  <footer class="fuss">
+    <p class="fuss-marke">Zapfen &amp; Zeile</p>
+    <p>Ein Demoprojekt. Der Anbieter ist erfunden, ebenso Kurse, Termine und Preise. Es kann nichts gebucht werden, und die Seite speichert keine Daten.</p>
+    <nav aria-label="Fusszeile">
+      <a href="index.html">Start</a>
+      <a href="Kurse.html">Kurse</a>
+      <a href="Anmelden.html">Anmelden</a>
+    </nav>
+  </footer>
 </body>
 </html>

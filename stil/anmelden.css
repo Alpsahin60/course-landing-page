@@ -1,0 +1,40 @@
+.anmelden { width: 100%; padding: clamp(1.75rem, 4vw, 3.5rem) var(--rand) 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 7vw, 7rem); align-items: start; align-content: start; }
+.anmelden h1 { font-size: clamp(2.1rem, 1.5rem + 2vw, 3.1rem); }
+.demo { margin-top: 1.25rem; padding: 1rem 1.2rem; background: var(--wand-hell); border-radius: 4px; max-width: 34rem; }
+
+.anmelden-schritte { max-width: 44rem; }
+.anmelden-schritte h2 { font-size: 1.6rem; }
+.felder { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem 1.25rem; }
+.felder:disabled { opacity: 0.55; }
+.feld-breit { grid-column: 1 / -1; }
+.feld label:not(.auswahl label) { display: block; margin-bottom: 0.4rem; }
+.feld label span { font-weight: 400; color: var(--tinte-leise); margin-left: 0.35rem; }
+.auswahl { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.auswahl legend { margin-bottom: 0.2rem; }
+.auswahl label { display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 450; cursor: pointer; }
+.auswahl .fehler { flex-basis: 100%; }
+textarea { resize: vertical; min-height: 6.5rem; }
+.hilfe { margin-top: 0.4rem; color: var(--tinte-leise); }
+.hilfe:empty { display: none; }
+.fehler { margin-top: 0.4rem; color: var(--fehler); font-weight: 560; }
+input[aria-invalid], select[aria-invalid], textarea[aria-invalid] { border-color: var(--fehler) !important; box-shadow: inset 0 0 0 1px var(--fehler); }
+
+.fehlerliste { margin-top: 1.25rem; padding: 1rem 1.2rem 1.1rem; border: 2px solid var(--fehler); border-radius: 4px; background: #fff; }
+.fehlerliste h3 { font-size: 1.1rem; }
+.fehlerliste ul { margin-top: 0.5rem; }
+.fehlerliste li { padding: 0.2rem 0; }
+.fehlerliste a { color: var(--fehler); }
+
+.uebersicht { margin: 1.25rem 0 1.5rem; }
+.uebersicht > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 0.65rem 0; border-top: 1px solid var(--linie); }
+.uebersicht > div:last-child { border-bottom: 1px solid var(--linie); }
+.uebersicht dt { color: var(--tinte-leise); }
+.uebersicht dd { font-weight: 540; overflow-wrap: anywhere; white-space: pre-line; }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+#schritt-fertig > p { margin-top: 0.8rem; max-width: 34rem; }
+
+@media (max-width: 58rem) { .anmelden { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 34rem) {
+  .felder { grid-template-columns: 1fr; }
+  .uebersicht > div { grid-template-columns: 1fr; gap: 0; }
+}

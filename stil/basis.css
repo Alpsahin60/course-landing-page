@@ -1,0 +1,150 @@
+/* Schriften liegen lokal, es geht keine Anfrage an fremde Server. */
+@font-face {
+  font-family: Besley;
+  src: url(../schrift/besley-latin-wght-normal.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url(../schrift/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Farben aus der Werkstatt: resedagrüne Wand, Linoleum, Holz, Aluminium,
+   Ultramarinlack. Blau ist Lack und zugleich alles, was man anklicken kann. */
+:root {
+  --papier: #f1f3ee;
+  --tinte: #16211c;
+  --tinte-leise: #4a5850;
+  --wand: #b9c6b6;
+  --wand-hell: #dde4d8;
+  --tisch: #22342b;
+  --linie: #b4beb2;
+  --lack: #1d35a6;
+  --lack-dunkel: #13247a;
+  --holz: #c9a06a;
+  --alu: #8b969b;
+  --fehler: #9b1c1c;
+
+  --rand: clamp(1rem, 4.5vw, 4.5rem);
+  --kopfhoehe: 4.25rem;
+  --lese: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--kopfhoehe) + 1rem); }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--papier);
+  color: var(--tinte);
+  font: 400 1.0625rem/1.55 "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
+}
+main { flex: 1 0 auto; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+img, picture, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+[hidden] { display: none !important; }
+
+h1, h2, h3, .marke, .fuss-marke {
+  font-family: Besley, Rockwell, Georgia, serif;
+  font-weight: 620;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.25rem, 1.5rem + 3.1vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 1.3rem + 1.25vw, 2.4rem); }
+h3 { font-size: 1.25rem; }
+p { text-wrap: pretty; }
+
+a { color: var(--lack); text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; }
+a:hover { color: var(--lack-dunkel); text-decoration-thickness: 0.14em; }
+:focus-visible { outline: 3px solid var(--lack); outline-offset: 3px; border-radius: 2px; }
+[tabindex="-1"]:focus-visible { outline: none; }
+
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.js) .nur-mit-js { display: none; }
+.sprung { position: absolute; left: var(--rand); top: -5rem; z-index: 20; padding: 0.75rem 1rem; background: var(--lack); color: #fff; }
+.sprung:focus { top: 0.5rem; color: #fff; }
+
+/* Kopf ------------------------------------------------------------------ */
+.kopf {
+  position: sticky; top: 0; z-index: 10;
+  height: var(--kopfhoehe);
+  padding: 0 var(--rand);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--papier);
+}
+.marke { display: flex; align-items: center; gap: 0.65rem; color: var(--tinte); text-decoration: none; font-size: 1.2rem; white-space: nowrap; }
+.marke:hover { color: var(--tinte); }
+.marke img { width: 2rem; height: 2rem; }
+.kopf nav { display: flex; gap: clamp(0.25rem, 2vw, 1.5rem); margin-right: -0.4rem; }
+.kopf nav a { padding: 0.7rem 0.4rem; color: var(--tinte); font-weight: 560; text-decoration: none; }
+.kopf nav a:hover { color: var(--lack); text-decoration: underline; }
+.kopf nav a[aria-current] { color: var(--lack); box-shadow: inset 0 -3px 0 var(--lack); }
+@media (max-width: 25rem) {
+  .marke { font-size: 1.02rem; gap: 0.45rem; }
+  .marke img { width: 1.6rem; height: 1.6rem; }
+  .kopf nav a { font-size: 0.98rem; }
+}
+
+/* Bedienelemente -------------------------------------------------------- */
+.knopf {
+  display: inline-block;
+  padding: 0.8rem 1.35rem;
+  border: 2px solid var(--lack); border-radius: 4px;
+  background: var(--lack); color: #fff;
+  font: inherit; font-weight: 620; line-height: 1.3; text-align: center; text-decoration: none;
+  cursor: pointer;
+}
+.knopf:hover { background: var(--lack-dunkel); border-color: var(--lack-dunkel); color: #fff; }
+.knopf-ruhig { background: transparent; color: var(--lack); }
+.knopf-ruhig:hover { background: var(--wand-hell); color: var(--lack-dunkel); }
+
+input, select, textarea { font: inherit; color: inherit; }
+input:not([type=checkbox], [type=radio]), select, textarea {
+  width: 100%; min-height: 3rem;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid #6c7a71; border-radius: 4px;
+  background: #fff;
+}
+input[type=checkbox], input[type=radio] { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--lack); flex: none; }
+::placeholder { color: #616e66; opacity: 1; }
+label, legend { font-weight: 580; }
+
+/* Bereichsfarben als kleines Holz-, Metall- oder Lackplättchen */
+[data-bereich=handwerk] { --stoff: var(--holz); }
+[data-bereich=it] { --stoff: var(--alu); }
+[data-bereich=gestaltung] { --stoff: var(--lack); }
+
+/* Fuss ------------------------------------------------------------------- */
+.fuss {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 1.5rem 3rem; align-items: start;
+  margin-top: clamp(4rem, 9vw, 8rem);
+  padding: 2.75rem var(--rand) 3rem;
+  background: var(--tisch); color: #dfe7dd;
+}
+.fuss p { max-width: 34rem; }
+.fuss-marke { font-size: 1.2rem; color: #fff; }
+.fuss nav { display: flex; gap: 0.25rem 1.5rem; }
+.fuss nav a { padding: 0.25rem 0; color: #fff; }
+.fuss :focus-visible { outline-color: #fff; }
+@media (max-width: 56rem) { .fuss { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .knopf { transition: background-color 120ms; }
+}
+@media (forced-colors: active) {
+  .kopf nav a[aria-current] { text-decoration: underline; }
+}
+@media print {
+  .kopf nav, .fuss nav, .sprung, .filter { display: none; }
+  .kopf { position: static; }
+}

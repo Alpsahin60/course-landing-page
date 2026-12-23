@@ -1,0 +1,44 @@
+.detail { width: 100%; padding: clamp(1.25rem, 3vw, 2.5rem) var(--rand) 0; }
+/* Platz freihalten, bis das Skript den Kurs eingesetzt hat. */
+.kurs { min-height: 80svh; display: grid; grid-template-columns: minmax(0, 7fr) minmax(17rem, 4fr); gap: 0 clamp(2rem, 7vw, 7rem); align-items: start; align-content: start; }
+.kurs > noscript { grid-column: 1; }
+.kurs noscript p, .unbekannt .einleitung { margin-top: 1rem; max-width: var(--lese); }
+
+.pfad { display: flex; gap: 0.6rem; margin-bottom: 1.25rem; }
+.kurskopf h1 { font-size: clamp(2.1rem, 1.5rem + 2.5vw, 3.5rem); overflow-wrap: break-word; hyphens: manual; }
+.einleitung { margin-top: 1.1rem; font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.45; max-width: 38rem; }
+
+.eckdaten { grid-column: 2; grid-row: 1 / 3; position: sticky; top: calc(var(--kopfhoehe) + 1rem); background: var(--wand-hell); border-radius: 4px; overflow: hidden; }
+.eckdaten img { width: 100%; aspect-ratio: 16/8; object-fit: cover; }
+.eckdaten dl { padding: 1.25rem 1.4rem 0; display: grid; gap: 0.75rem; }
+.eckdaten dl > div { display: grid; grid-template-columns: 5rem 1fr; gap: 0.75rem; }
+.eckdaten dt { color: var(--tinte-leise); }
+.eckdaten dd { font-weight: 560; }
+.eckdaten .knopf { display: block; margin: 1.4rem; }
+.durchgang { margin: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--linie); }
+
+.kursinhalt { grid-column: 1; margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.abschnitt > p { margin-top: 0.8rem; max-width: var(--lese); }
+.abschnitt ul:not(.verwandt) { margin-top: 0.6rem; }
+.abschnitt ul:not(.verwandt) li { position: relative; padding: 0.15rem 0 0.15rem 1.4rem; max-width: var(--lese); }
+.abschnitt ul:not(.verwandt) li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.7rem; height: 2px; background: var(--tinte-leise); }
+
+.plan { margin-top: 1.25rem; }
+.plan > li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding: 1.1rem 0 1.25rem; border-top: 1px solid var(--linie); }
+.plan-woche { font-weight: 580; color: var(--tinte-leise); line-height: 1.5; }
+
+.verwandt { margin-top: 1rem; display: grid; gap: 1.1rem; }
+.verwandt li { padding-left: 1.2rem; border-left: 0.5rem solid var(--stoff); }
+.verwandt a { font-weight: 580; font-size: 1.1rem; }
+
+.unbekannt { grid-column: 1; }
+.unbekannt h2 { margin-top: 2.5rem; font-size: 1.5rem; }
+.unbekannt .knopf { margin-top: 2.25rem; }
+
+@media (max-width: 58rem) {
+  .kurs { grid-template-columns: minmax(0, 1fr); }
+  .eckdaten { grid-column: 1; grid-row: auto; position: static; margin-top: 2rem; }
+}
+@media (max-width: 34rem) {
+  .plan > li { grid-template-columns: 1fr; }
+}

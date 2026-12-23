@@ -1,39 +1,127 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-seite="anmelden">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Web Entwickler Kurs</title>
-    <link href="https://fonts.googleapis.com/css2?family=Abel&family=Orbitron&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Anmelden.css">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Anmelden | Zapfen &amp; Zeile</title>
+  <meta name="description" content="Anmeldung zu einem Kurs. Demo: Es wird nichts gesendet und nichts gespeichert.">
+  <meta name="theme-color" content="#f1f3ee">
+  <link rel="icon" href="bild/zeichen.svg" type="image/svg+xml">
+  <link rel="preload" href="schrift/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schrift/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="skript/frueh.js"></script>
+  <link rel="stylesheet" href="stil/basis.css">
+  <link rel="stylesheet" href="stil/anmelden.css">
+  <script type="module" src="skript/seite-anmelden.js"></script>
 </head>
 <body>
-    <div class="login-container">
-        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Demo: Login erfolgreich!');" class="login-form">
-            <h2>Login</h2>
-            
-            <div class="input-group">
-                <label for="username">Benutzername:</label>
-                <input type="text" id="username" name="username" required>
-            </div>
-            
-            <div class="input-group">
-                <label for="password">Passwort:</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            
-            <div class="remember-me">
-                <input type="checkbox" id="remember" name="remember">
-                <label for="remember">Angemeldet bleiben</label>
-            </div>
-            
-            <button type="submit" class="btn">Anmelden</button>
-            
-            <div class="links">
-                <a href="#">Passwort vergessen?</a>
-                <a href="#">Neues Konto erstellen</a>
-            </div>
-        </form>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="kopf">
+    <a class="marke" href="index.html">
+      <img src="bild/zeichen.svg" width="34" height="34" alt="">
+      <span>Zapfen &amp; Zeile</span>
+    </a>
+    <nav aria-label="Hauptmenü">
+      <a href="Kurse.html">Kurse</a>
+      <a href="Anmelden.html" aria-current="page">Anmelden</a>
+    </nav>
+  </header>
+
+  <main id="inhalt" class="anmelden">
+    <div class="anmelden-kopf">
+      <h1>Zu einem Kurs anmelden</h1>
+      <p class="demo"><strong>Das ist eine Demo.</strong> Ihre Eingaben bleiben in diesem Browserfenster. Es wird nichts gesendet und nichts gespeichert, und es entsteht keine Buchung.</p>
+      <noscript><p class="demo">Das Formular arbeitet nur im Browser und ist ohne JavaScript abgeschaltet.</p></noscript>
     </div>
+
+    <div class="anmelden-schritte">
+      <section id="schritt-eingabe" aria-labelledby="titel-eingabe">
+        <h2 id="titel-eingabe" tabindex="-1">Ihre Angaben</h2>
+        <form id="anmeldung" novalidate autocomplete="on">
+          <div id="fehlerliste" class="fehlerliste" tabindex="-1" role="alert" hidden>
+            <h3></h3>
+            <ul></ul>
+          </div>
+          <fieldset id="felder" class="felder" disabled>
+            <legend class="nur-vorlesen">Anmeldung</legend>
+            <div class="feld feld-breit">
+              <label for="kursfeld">Kurs</label>
+              <select id="kursfeld" name="kurs" aria-describedby="kursinfo fehler-kurs">
+                <option value="">Bitte wählen</option>
+              </select>
+              <p class="hilfe" id="kursinfo"></p>
+              <p class="fehler" id="fehler-kurs" hidden></p>
+            </div>
+            <div class="feld">
+              <label for="vorname">Vorname</label>
+              <input id="vorname" name="vorname" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="fehler-vorname">
+              <p class="fehler" id="fehler-vorname" hidden></p>
+            </div>
+            <div class="feld">
+              <label for="nachname">Nachname</label>
+              <input id="nachname" name="nachname" type="text" autocomplete="family-name" maxlength="80" required aria-describedby="fehler-nachname">
+              <p class="fehler" id="fehler-nachname" hidden></p>
+            </div>
+            <div class="feld">
+              <label for="email">E-Mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="fehler-email">
+              <p class="fehler" id="fehler-email" hidden></p>
+            </div>
+            <div class="feld">
+              <label for="telefon">Telefon <span>freiwillig</span></label>
+              <input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="30" aria-describedby="fehler-telefon">
+              <p class="fehler" id="fehler-telefon" hidden></p>
+            </div>
+            <fieldset class="feld feld-breit auswahl" aria-describedby="fehler-vorkenntnisse">
+              <legend>Vorkenntnisse im Thema</legend>
+              <label><input type="radio" id="vorkenntnisse" name="vorkenntnisse" value="keine"> Noch keine</label>
+              <label><input type="radio" name="vorkenntnisse" value="etwas"> Etwas ausprobiert</label>
+              <label><input type="radio" name="vorkenntnisse" value="beruf"> Arbeite damit</label>
+              <p class="fehler" id="fehler-vorkenntnisse" hidden></p>
+            </fieldset>
+            <div class="feld feld-breit">
+              <label for="nachricht">Was wir wissen sollten <span>freiwillig, höchstens 500 Zeichen</span></label>
+              <textarea id="nachricht" name="nachricht" rows="4" aria-describedby="fehler-nachricht"></textarea>
+              <p class="fehler" id="fehler-nachricht" hidden></p>
+            </div>
+            <div class="feld-breit">
+              <button class="knopf" type="submit">Angaben prüfen</button>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="schritt-pruefen" aria-labelledby="titel-pruefen" hidden>
+        <h2 id="titel-pruefen" tabindex="-1">Stimmt alles?</h2>
+        <dl id="uebersicht" class="uebersicht"></dl>
+        <p>Bei einem echten Anbieter würden Sie jetzt verbindlich buchen. Hier endet die Demo, und Ihre Angaben werden verworfen.</p>
+        <div class="knopfreihe">
+          <button class="knopf" type="button" id="abschliessen">Demo abschliessen</button>
+          <button class="knopf knopf-ruhig" type="button" id="aendern">Angaben ändern</button>
+        </div>
+      </section>
+
+      <section id="schritt-fertig" aria-labelledby="titel-fertig" hidden>
+        <h2 id="titel-fertig" tabindex="-1">Fertig, und nichts ist passiert</h2>
+        <p>Es wurde nichts gesendet und nichts gespeichert. Sie sind zu keinem Kurs angemeldet, und das Formular ist wieder leer.</p>
+        <div class="knopfreihe">
+          <a class="knopf" href="Kurse.html">Zurück zu den Kursen</a>
+          <button class="knopf knopf-ruhig" type="button" id="nochmal">Noch einmal ausfüllen</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <p class="fuss-marke">Zapfen &amp; Zeile</p>
+    <p>Ein Demoprojekt. Der Anbieter ist erfunden, ebenso Kurse, Termine und Preise. Es kann nichts gebucht werden, und die Seite speichert keine Daten.</p>
+    <nav aria-label="Fusszeile">
+      <a href="index.html">Start</a>
+      <a href="Kurse.html">Kurse</a>
+      <a href="Anmelden.html">Anmelden</a>
+    </nav>
+  </footer>
 </body>
 </html>

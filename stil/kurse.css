@@ -1,0 +1,50 @@
+.katalog { width: 100%; padding: clamp(1.75rem, 4vw, 3.5rem) var(--rand) 0; }
+
+.filter {
+  display: grid; grid-template-columns: minmax(14rem, 1.5fr) auto auto minmax(12rem, 0.9fr); gap: 1.25rem clamp(1.5rem, 3.5vw, 3.5rem); align-items: start;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: 1.4rem clamp(1rem, 2vw, 1.75rem) 1.5rem;
+  background: var(--wand-hell); border-radius: 4px;
+}
+.filter legend, .filter-suche label, .filter-sortierung label { display: block; margin-bottom: 0.4rem; }
+.filter fieldset { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.filter fieldset label { display: flex; align-items: center; gap: 0.5rem; min-height: 3rem; font-weight: 450; cursor: pointer; }
+@media (max-width: 96rem) { .filter { grid-template-columns: 1fr 1fr; gap: 1rem clamp(1.5rem, 3.5vw, 3.5rem); } }
+@media (max-width: 46rem) { .filter { grid-template-columns: 1fr; gap: 1rem; } .filter fieldset label { min-height: 2.6rem; } }
+
+/* Zeilen und Monatsleiste teilen sich ein Raster. */
+.listenkopf, .kursliste li {
+  display: grid; column-gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3.4fr) 4.5rem minmax(0, 4fr);
+}
+.listenkopf { align-items: end; margin-top: 2.25rem; padding-bottom: 0.6rem; }
+#anzahl { grid-column: 1 / 4; font-weight: 580; }
+.monate { display: grid; grid-template-columns: 28fr 31fr 30fr 31fr 30fr 31fr 31fr; font-size: 0.9rem; color: var(--tinte-leise); }
+
+.kursliste li { align-items: start; padding: 1.35rem 0 1.45rem; border-top: 1px solid var(--linie); }
+.kursliste li:last-child { border-bottom: 1px solid var(--linie); }
+.kursliste h2 { font-size: 1.3rem; }
+.kursliste h2 a { color: var(--tinte); text-decoration-color: transparent; }
+.kursliste h2 a:hover { color: var(--lack); text-decoration-color: currentColor; }
+.zeile-titel p { margin-top: 0.3rem; color: var(--tinte-leise); max-width: 34rem; }
+.zeile-daten { font-size: 1rem; }
+.zeile-bereich::before { content: ""; display: inline-block; width: 1.4rem; height: 0.7rem; margin-right: 0.5rem; background: var(--stoff); border-radius: 1px; }
+.zeile-bereich { font-weight: 580; }
+.zeile-preis { font-weight: 620; text-align: right; }
+.laufzeit { width: 100%; height: 1.6rem; }
+.laufzeit rect { fill: var(--stoff); }
+.monat { stroke: var(--linie); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+@media (max-width: 68rem) {
+  .kursliste li { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 4.5rem; row-gap: 0.9rem; }
+  .laufzeit { grid-column: 1 / -1; height: 0.9rem; }
+  .listenkopf { grid-template-columns: 1fr; row-gap: 0.75rem; }
+  #anzahl { grid-column: auto; }
+}
+@media (max-width: 44rem) {
+  .kursliste li { grid-template-columns: 1fr; row-gap: 0.7rem; }
+  .zeile-preis { text-align: left; }
+  .monate, .laufzeit { display: none; }
+}
+
+.leer { padding: 3rem 0; border-top: 1px solid var(--linie); }
+.leer p { margin: 0.6rem 0 1.5rem; }

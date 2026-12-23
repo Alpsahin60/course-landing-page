@@ -1,2 +1,159 @@
 <!DOCTYPE html>
-<html><head><meta http-equiv="refresh" content="0;url=Kurse.html"></head></html>
+<html lang="de" data-seite="start">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Zapfen &amp; Zeile: Kurse für Handwerk, IT und Gestaltung</title>
+  <meta name="description" content="Zwölf Kurse für Handwerk, IT und Gestaltung im Frühjahr 2027. Demoprojekt eines fiktiven Weiterbildungsanbieters.">
+  <meta name="theme-color" content="#f1f3ee">
+  <link rel="icon" href="bild/zeichen.svg" type="image/svg+xml">
+  <link rel="preload" href="schrift/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schrift/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="skript/frueh.js"></script>
+  <link rel="stylesheet" href="stil/basis.css">
+  <link rel="stylesheet" href="stil/start.css">
+  <script type="module" src="skript/seite-start.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="kopf">
+    <a class="marke" href="index.html" aria-current="page">
+      <img src="bild/zeichen.svg" width="34" height="34" alt="">
+      <span>Zapfen &amp; Zeile</span>
+    </a>
+    <nav aria-label="Hauptmenü">
+      <a href="Kurse.html">Kurse</a>
+      <a href="Anmelden.html">Anmelden</a>
+    </nav>
+  </header>
+
+  <main id="inhalt">
+    <section class="buehne" data-schritt="0" aria-label="Einführung">
+      <div class="buehne-rahmen">
+        <picture class="buehne-bild">
+          <source media="(max-aspect-ratio: 19/20)" srcset="bild/werkbank-hoch.webp" width="1200" height="1500">
+          <img src="bild/werkbank-quer.webp" width="2400" height="1200" alt="Werkbank im Morgenlicht: Ein blauer und ein metallener Stab stecken bereits ineinander, vier weitere gekerbte Stäbe aus Holz, Aluminium und blauem Lack liegen bereit." fetchpriority="high">
+        </picture>
+        <canvas class="buehne-leinwand" aria-hidden="true"></canvas>
+
+        <div class="auftakt">
+          <h1>Kurse, die ineinandergreifen</h1>
+          <p>Zwölf Kurse für Handwerk, IT und Gestaltung. Abends, tagsüber oder am Samstag, in kleinen Gruppen, ab Februar 2027.</p>
+          <form class="suche" action="Kurse.html" method="get" role="search">
+            <label for="suche">Was möchten Sie können?</label>
+            <div>
+              <input type="search" id="suche" name="suche" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="z. B. schweissen">
+              <button class="knopf" type="submit">Kurse suchen</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="schritte">
+          <ol>
+            <li>
+              <h2>Handwerk ist der Stab aus Holz</h2>
+              <p>Er wird von oben eingelegt und passt nur, wenn die Kerbe stimmt. Im Handwerk lernen Sie zuerst messen und dann schneiden.</p>
+            </li>
+            <li>
+              <h2>IT ist der Stab aus Aluminium</h2>
+              <p>Er kommt von der Seite und verbindet, was schon da ist. Netze, Server und Programme sind selten für sich allein nützlich.</p>
+            </li>
+            <li>
+              <h2>Gestaltung ist der lackierte Stab</h2>
+              <p>Er schliesst die Vorderseite. An ihr erkennt man, ob jemand an die Leute gedacht hat, die das Ding später in die Hand nehmen.</p>
+            </li>
+            <li>
+              <h2>Zuletzt der Schlüssel</h2>
+              <p>Der sechste Stab hat keine einzige Kerbe. Er geht nur hinein, wenn alle anderen richtig sitzen, und dann hält das Ganze ohne Leim. So ein Teufelsknoten ist eine alte Übung aus der Tischlerei.</p>
+              <p><a href="#bereiche">Weiter zu den Kursen</a></p>
+            </li>
+          </ol>
+          <img class="schritte-bild" src="bild/knoten.webp" width="1400" height="1050" loading="lazy" alt="Der fertige Teufelsknoten: sechs Stäbe, je zwei aus Holz, Aluminium und blauem Lack, greifen ohne Leim ineinander.">
+        </div>
+      </div>
+    </section>
+
+    <section class="bereiche" id="bereiche" aria-labelledby="bereiche-titel">
+      <h2 id="bereiche-titel">Das Programm im Frühjahr 2027</h2>
+
+      <article class="bereich" data-bereich="handwerk">
+        <img src="bild/stoff-handwerk.webp" width="960" height="600" loading="lazy" alt="">
+        <div class="bereich-kopf">
+          <h3>Handwerk</h3>
+          <p>Holz, Metall und die Kunst, einen Auftrag zu Ende zu bringen.</p>
+        </div>
+        <ul>
+          <li><a href="Kursdetails.html?kurs=holzverbindungen">Holzverbindungen von Hand</a> <time datetime="2027-02-02">ab 2. Februar</time></li>
+          <li><a href="Kursdetails.html?kurs=projektleitung">Projektleitung in Werkstatt und Montage</a> <time datetime="2027-02-24">ab 24. Februar</time></li>
+          <li><a href="Kursdetails.html?kurs=cnc-fraesen">CNC-Fräsen: vom Modell zum Teil</a> <time datetime="2027-03-06">ab 6. März</time></li>
+          <li><a href="Kursdetails.html?kurs=wig-schweissen">WIG-Schweissen für den Einstieg</a> <time datetime="2027-04-08">ab 8. April</time></li>
+        </ul>
+      </article>
+
+      <article class="bereich" data-bereich="it">
+        <img src="bild/stoff-it.webp" width="960" height="600" loading="lazy" alt="">
+        <div class="bereich-kopf">
+          <h3>IT</h3>
+          <p>Von der ersten Zeile Code bis zum Server, der nachts durchläuft.</p>
+        </div>
+        <ul>
+          <li><a href="Kursdetails.html?kurs=netzwerktechnik">Netzwerke planen und betreiben</a> <time datetime="2027-02-15">ab 15. Februar</time></li>
+          <li><a href="Kursdetails.html?kurs=web-entwicklung">Web-Entwicklung: Grundlagen bis Fullstack</a> <time datetime="2027-04-05">ab 5. April</time></li>
+          <li><a href="Kursdetails.html?kurs=linux-server">Linux-Server sicher betreiben</a> <time datetime="2027-04-13">ab 13. April</time></li>
+          <li><a href="Kursdetails.html?kurs=prozesse">Abläufe zeichnen und verbessern</a> <time datetime="2027-05-07">ab 7. Mai</time></li>
+        </ul>
+      </article>
+
+      <article class="bereich" data-bereich="gestaltung">
+        <img src="bild/stoff-gestaltung.webp" width="960" height="600" loading="lazy" alt="">
+        <div class="bereich-kopf">
+          <h3>Gestaltung</h3>
+          <p>Schrift, Bild und Form für Dinge, die jemand benutzen soll.</p>
+        </div>
+        <ul>
+          <li><a href="Kursdetails.html?kurs=typografie">Typografie und Satz</a> <time datetime="2027-02-11">ab 11. Februar</time></li>
+          <li><a href="Kursdetails.html?kurs=produktfotografie">Produkte fotografieren</a> <time datetime="2027-03-13">ab 13. März</time></li>
+          <li><a href="Kursdetails.html?kurs=prototypenbau">Vom Entwurf zum Prototyp</a> <time datetime="2027-04-19">ab 19. April</time></li>
+          <li><a href="Kursdetails.html?kurs=marketing">Marketing für kleine Betriebe</a> <time datetime="2027-05-15">ab 15. Mai</time></li>
+        </ul>
+      </article>
+
+      <p class="bereiche-weiter"><a class="knopf" href="Kurse.html">Alle Kurse vergleichen</a></p>
+    </section>
+
+    <section class="fragen" aria-labelledby="fragen-titel">
+      <h2 id="fragen-titel">Bevor Sie sich anmelden</h2>
+      <div>
+        <details>
+          <summary>Muss ich schon etwas können?</summary>
+          <p>Meistens nicht. Wo doch, steht es auf der Kursseite unter «Was Sie mitbringen». Wenn dort nichts steht, was Sie abschreckt, sind Sie richtig.</p>
+        </details>
+        <details>
+          <summary>Was ist, wenn ein Termin auf einen Feiertag fällt?</summary>
+          <p>Dann fällt er aus und die Gruppe vereinbart am ersten Abend einen Ersatztermin. Das genannte Kursende kann sich dadurch um eine Woche verschieben.</p>
+        </details>
+        <details>
+          <summary>Kommt zum Preis noch etwas dazu?</summary>
+          <p>Verbrauchsmaterial und Unterlagen sind enthalten. Eigene Laptops, Kameras oder Arbeitskleidung bringen Sie mit, sofern die Kursseite das nennt.</p>
+        </details>
+        <details>
+          <summary>Kann ich hier wirklich buchen?</summary>
+          <p>Nein. Zapfen &amp; Zeile gibt es nicht, die Seite ist ein Demoprojekt. Das Formular prüft Ihre Eingaben im Browser, zeigt eine Zusammenfassung und wirft danach alles weg.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <p class="fuss-marke">Zapfen &amp; Zeile</p>
+    <p>Ein Demoprojekt. Der Anbieter ist erfunden, ebenso Kurse, Termine und Preise. Es kann nichts gebucht werden, und die Seite speichert keine Daten.</p>
+    <nav aria-label="Fusszeile">
+      <a href="index.html">Start</a>
+      <a href="Kurse.html">Kurse</a>
+      <a href="Anmelden.html">Anmelden</a>
+    </nav>
+  </footer>
+</body>
+</html>
